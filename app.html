@@ -671,6 +671,7 @@
     @media (prefers-reduced-motion: reduce) {
       body::before,
       .subtitle::before,
+      .promo-badge-dot,
       .h1.glitch::before,
       .h1.glitch::after {
         animation: none !important;
@@ -682,6 +683,249 @@
       }
     }
 
+    /* === Featured Promo Banner: GP Pro e-bidding === */
+    .promo-card {
+      margin-bottom: 28px;
+      padding: 28px 32px;
+      background:
+        radial-gradient(circle at 92% 18%, rgba(252, 238, 10, 0.14), transparent 36%),
+        radial-gradient(circle at 10% 90%, rgba(0, 243, 255, 0.16), transparent 40%),
+        linear-gradient(135deg, rgba(12, 22, 48, 0.94) 0%, rgba(10, 15, 32, 0.92) 60%, rgba(34, 12, 34, 0.90) 100%);
+      border: 1px solid rgba(252, 238, 10, 0.52);
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.52),
+        0 0 26px rgba(0, 243, 255, 0.12),
+        inset 0 0 32px rgba(252, 238, 10, 0.05);
+    }
+
+    html.light .promo-card {
+      background:
+        radial-gradient(circle at 92% 18%, rgba(245, 211, 0, 0.22), transparent 38%),
+        radial-gradient(circle at 8% 90%, rgba(0, 136, 168, 0.14), transparent 42%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.95) 60%, rgba(255, 244, 248, 0.94) 100%);
+      border: 1.5px solid rgba(0, 136, 168, 0.58);
+      box-shadow:
+        0 16px 40px rgba(12, 20, 36, 0.10),
+        inset 0 0 24px rgba(0, 136, 168, 0.05);
+    }
+
+    .promo-card::before {
+      content: "NEW LAUNCH // GP-PRO E-BIDDING";
+      color: var(--neon-yellow);
+    }
+
+    html.light .promo-card::before {
+      color: var(--neon-pink);
+    }
+
+    .promo-card::after {
+      height: calc(100% - 36px);
+      background: linear-gradient(180deg, var(--neon-yellow), var(--neon-pink), var(--neon-cyan));
+      box-shadow: 0 0 14px rgba(252, 238, 10, 0.65);
+    }
+
+    html.light .promo-card::after {
+      background: linear-gradient(180deg, var(--neon-pink), var(--neon-cyan));
+      box-shadow: 0 0 10px rgba(0, 136, 168, 0.35);
+    }
+
+    .promo-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .promo-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .promo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      font-family: "Orbitron", "Chakra Petch", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #05070e;
+      background: var(--neon-yellow);
+      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+      box-shadow: 0 0 14px rgba(252, 238, 10, 0.35);
+    }
+
+    html.light .promo-badge {
+      background: #0c1424;
+      color: #fcee0a;
+      box-shadow: 0 4px 12px rgba(12, 20, 36, 0.16);
+    }
+
+    .promo-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff0055;
+      box-shadow: 0 0 8px #ff0055;
+      animation: statusPulse 1.5s ease-in-out infinite;
+    }
+
+    html.light .promo-badge-dot {
+      background: #00ff9d;
+      box-shadow: 0 0 8px #00ff9d;
+    }
+
+    .promo-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--neon-cyan);
+      background: rgba(0, 243, 255, 0.10);
+      border: 1px solid rgba(0, 243, 255, 0.36);
+      clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    }
+
+    html.light .promo-tag {
+      color: #006c86;
+      background: rgba(0, 136, 168, 0.10);
+      border-color: rgba(0, 136, 168, 0.35);
+    }
+
+    .promo-title {
+      margin: 0 0 6px;
+      font-family: "Orbitron", "Chakra Petch", sans-serif;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(0, 243, 255, 0.35);
+    }
+
+    html.light .promo-title {
+      color: #0c1424;
+      text-shadow: none;
+    }
+
+    .promo-title-accent {
+      color: var(--neon-yellow);
+    }
+
+    html.light .promo-title-accent {
+      color: var(--neon-pink);
+    }
+
+    .promo-lead {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      max-width: 680px;
+    }
+
+    html.light .promo-lead {
+      color: #24364d;
+    }
+
+    .promo-lead strong {
+      color: var(--neon-cyan);
+    }
+
+    html.light .promo-lead strong {
+      color: #006c86;
+    }
+
+    .promo-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .promo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: rgba(0, 243, 255, 0.08);
+      border: 1px solid rgba(0, 243, 255, 0.28);
+      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+    }
+
+    html.light .promo-chip {
+      color: #0c1424;
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(0, 136, 168, 0.32);
+    }
+
+    .promo-chip svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: var(--neon-green);
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    .promo-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      min-width: 248px;
+    }
+
+    .promo-cta-btn {
+      min-height: 58px;
+      padding: 14px 22px;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .promo-cta-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+    }
+
+    html.light .promo-cta-btn.primary {
+      background: linear-gradient(135deg, #0088a8, #005b73);
+      color: #ffffff;
+      border-color: #005b73;
+      box-shadow: 0 10px 24px rgba(0, 136, 168, 0.30);
+    }
+
+    html.light .promo-cta-btn.primary:hover {
+      background: linear-gradient(135deg, #d9044d, #9e0037);
+      color: #ffffff;
+      border-color: #d9044d;
+      box-shadow: 0 12px 26px rgba(217, 4, 77, 0.32);
+    }
+
+    .promo-url-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-soft);
+      letter-spacing: 0.02em;
+    }
+
     @media (max-width: 900px) {
       .topbar {
         align-items: flex-start;
@@ -690,6 +934,15 @@
 
       .company-mini {
         text-align: left;
+      }
+
+      .promo-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .promo-cta-wrap {
+        min-width: 0;
       }
 
       .menuGrid {
@@ -965,6 +1218,65 @@
   </header>
 
   <main class="container">
+    <!-- Featured Promo Banner: GP Pro e-bidding -->
+    <section class="card promo-card" aria-label="แนะนำเว็บใหม่ GP Pro e-bidding">
+      <div class="promo-layout">
+        <div class="promo-content">
+          <div class="promo-badges">
+            <span class="promo-badge">
+              <span class="promo-badge-dot" aria-hidden="true"></span>
+              NEW // เว็บใหม่ล่าสุด
+            </span>
+            <span class="promo-tag">เครื่องมือช่วยยื่นราคา e-bidding</span>
+          </div>
+
+          <h2 class="promo-title">
+            GP PRO <span class="promo-title-accent">e-bidding</span>
+          </h2>
+
+          <p class="promo-lead">
+            <strong>ระบบเว็บใหม่สำหรับประกอบการยื่นราคา e-bidding</strong> —
+            ช่วยคำนวณต้นทุน ตรวจสอบอัตรากำไรขั้นต้น (GP) วิเคราะห์ส่วนต่างเทียบราคากลาง
+            และสรุปข้อมูลสำคัญก่อนยื่นซองประมูลออนไลน์ ให้ทำงานไว แม่นยำ และลดความผิดพลาดครบจบในหน้าเดียว
+          </p>
+
+          <div class="promo-features">
+            <span class="promo-chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              คำนวณต้นทุน &amp; อัตรากำไร (GP) ทันที
+            </span>
+            <span class="promo-chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              เทียบราคากลางและจำลองราคาเสนอ
+            </span>
+            <span class="promo-chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              เตรียมข้อมูลประกอบการยื่นราคา e-bidding
+            </span>
+            <span class="promo-chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Dashboard ออนไลน์ ใช้งานได้ทุกอุปกรณ์
+            </span>
+          </div>
+        </div>
+
+        <div class="promo-cta-wrap">
+          <a
+            class="btn primary promo-cta-btn"
+            href="https://gp-pro-app-online.vercel.app/dashboard"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            <span>เปิดใช้งาน GP Pro Dashboard ↗</span>
+          </a>
+          <div class="promo-url-note">gp-pro-app-online.vercel.app/dashboard • เปิดในแท็บใหม่</div>
+        </div>
+      </div>
+    </section>
+
     <section class="card">
       <h1 class="h1 glitch" data-text="TJC Marketing Assistant">TJC Marketing Assistant</h1>
       <p class="muted">เลือกโมดูลระบบที่ต้องการเชื่อมต่อ</p>
