@@ -3,74 +3,93 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TJC ทีมประมูล | ASSISTANT x TOOLS </title>
+  <title>TJC ทีมประมูล | ASSISTANT x TOOLS</title>
 
   <script>
     try {
-      if (localStorage.getItem("theme") === "light") {
-        document.documentElement.classList.add("light");
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("christmas-night");
       }
     } catch (e) {}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Cinzel:wght@600;700;900&family=Orbitron:wght@600;800&family=Press+Start+2P&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Orbitron:wght@600;700&display=swap" />
   <link rel="stylesheet" href="./assets/css/styles.css?v=42" />
 
   <style>
     :root {
-      /* Avengers: Doomsday — Latverian Iron, Emerald & Brushed Silver */
-      --bg-void: #030806;
-      --panel-bg: rgba(7, 14, 11, 0.70);
-      --panel-bg-strong: rgba(8, 17, 13, 0.80);
-      --panel-border: rgba(148, 163, 184, 0.24);
-      --panel-border-accent: rgba(16, 185, 129, 0.42);
+      /* Minimal Fancy Christmas — Porcelain Snow White (Primary) & Crimson Red (Secondary) */
+      --bg-base: #fcfbfa;
+      --bg-tint: #fff5f5;
+      --bg-gradient:
+        radial-gradient(circle at 12% 8%, rgba(200, 30, 50, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.07), transparent 34%),
+        radial-gradient(circle at 50% 92%, rgba(200, 30, 50, 0.04), transparent 42%),
+        linear-gradient(180deg, #ffffff 0%, #faf7f7 55%, #f7f2f2 100%);
 
-      --doom-emerald: #10b981;
-      --doom-emerald-bright: #34d399;
-      --doom-emerald-deep: #064e3b;
-      --doom-silver: #e2e8f0;
-      --doom-steel: #94a3b8;
-      --doom-gold: #eab308;
-      --doom-crimson: #ef4444;
+      --panel-bg: rgba(255, 255, 255, 0.86);
+      --panel-bg-strong: rgba(255, 255, 255, 0.94);
+      --panel-border: rgba(200, 30, 50, 0.14);
+      --panel-border-strong: rgba(200, 30, 50, 0.28);
 
-      --text-main: #f1f5f9;
-      --text-soft: #9fb3ac;
-      --heading: #f8fafc;
+      --xmas-red: #c81e32;
+      --xmas-red-deep: #9b1324;
+      --xmas-red-soft: rgba(200, 30, 50, 0.08);
+      --xmas-gold: #c59b38;
+      --xmas-pine: #1b5e3a;
 
-      --tile-bg: linear-gradient(155deg, rgba(16, 29, 24, 0.82) 0%, rgba(7, 14, 11, 0.90) 100%);
-      --tile-hover-bg: linear-gradient(155deg, rgba(16, 185, 129, 0.20) 0%, rgba(10, 24, 18, 0.92) 100%);
-      --tile-border: rgba(203, 213, 225, 0.20);
-      --icon-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(6, 78, 59, 0.28));
-      --scrim: rgba(3, 8, 6, 0.44);
+      --text-main: #1f191a;
+      --text-soft: #6e5f61;
+      --heading: #191112;
+
+      --tile-bg: rgba(255, 255, 255, 0.92);
+      --tile-hover-bg: #fff8f8;
+      --tile-border: rgba(200, 30, 50, 0.15);
+      --icon-bg: rgba(200, 30, 50, 0.07);
+      --shadow-card: 0 18px 48px rgba(120, 20, 32, 0.06), 0 2px 10px rgba(0, 0, 0, 0.03);
+      --shadow-tile: 0 6px 20px rgba(120, 20, 32, 0.05);
+      --shadow-tile-hover: 0 14px 30px rgba(200, 30, 50, 0.12);
+      --snow-color: rgba(200, 30, 50, 0.16);
+      --snow-core: rgba(255, 255, 255, 0.95);
     }
 
-    /* Lab Light / Citadel Silver Mode */
-    html.light {
-      --bg-void: #dce6e2;
-      --panel-bg: rgba(250, 253, 251, 0.78);
-      --panel-bg-strong: rgba(255, 255, 255, 0.88);
-      --panel-border: rgba(15, 23, 42, 0.14);
-      --panel-border-accent: rgba(5, 150, 105, 0.36);
+    /* Optional Toggle: Silent Night Mode */
+    html.christmas-night {
+      --bg-base: #120b0d;
+      --bg-tint: #1d1014;
+      --bg-gradient:
+        radial-gradient(circle at 15% 10%, rgba(200, 30, 50, 0.20), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.12), transparent 36%),
+        linear-gradient(180deg, #10090b 0%, #1a0f12 100%);
 
-      --doom-emerald: #047857;
-      --doom-emerald-bright: #059669;
-      --doom-emerald-deep: #065f46;
-      --doom-silver: #0f172a;
-      --doom-steel: #475569;
-      --doom-gold: #b45309;
-      --doom-crimson: #dc2626;
+      --panel-bg: rgba(28, 17, 20, 0.84);
+      --panel-bg-strong: rgba(34, 20, 24, 0.92);
+      --panel-border: rgba(255, 255, 255, 0.12);
+      --panel-border-strong: rgba(225, 65, 84, 0.38);
 
-      --text-main: #0f172a;
-      --text-soft: #475569;
-      --heading: #06281e;
+      --xmas-red: #e13b4f;
+      --xmas-red-deep: #be1f33;
+      --xmas-red-soft: rgba(225, 59, 79, 0.15);
+      --xmas-gold: #e4c167;
+      --xmas-pine: #4ade80;
 
-      --tile-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(238, 246, 242, 0.92) 100%);
-      --tile-hover-bg: linear-gradient(155deg, rgba(236, 253, 245, 0.98) 0%, rgba(209, 250, 229, 0.92) 100%);
-      --tile-border: rgba(5, 150, 105, 0.24);
-      --icon-bg: linear-gradient(145deg, rgba(5, 150, 105, 0.12), rgba(5, 150, 105, 0.20));
-      --scrim: rgba(226, 236, 232, 0.72);
+      --text-main: #fbf7f7;
+      --text-soft: #bfa9ad;
+      --heading: #ffffff;
+
+      --tile-bg: rgba(38, 23, 27, 0.86);
+      --tile-hover-bg: rgba(54, 27, 34, 0.94);
+      --tile-border: rgba(255, 255, 255, 0.11);
+      --icon-bg: rgba(225, 59, 79, 0.16);
+      --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.45);
+      --shadow-tile: 0 6px 18px rgba(0, 0, 0, 0.25);
+      --shadow-tile-hover: 0 14px 30px rgba(225, 59, 79, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     html {
@@ -81,40 +100,37 @@
       position: relative;
       min-height: 100vh;
       margin: 0;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
       overflow-x: hidden;
       font-family: "Chakra Petch", sans-serif;
       color: var(--text-main);
-      background-color: var(--bg-void);
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
     }
 
-    /* Full-Page Fit Background (Cover Edge-to-Edge) */
-    body::before {
-      content: "";
+    /* Subtle Falling Snow Canvas */
+    #snowCanvas {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
       pointer-events: none;
-      background-color: var(--bg-void);
-      background-image: url("./assets/images/background/doomsday-bg.jpg");
-      background-size: cover;
-      background-position: center 18%;
-      background-repeat: no-repeat;
     }
 
-    /* Readability Scrim over Full-Viewport Background */
-    body::after {
-      content: "";
+    /* Minimal Fancy Top Festive Garland Accent */
+    .festive-ribbon {
       position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 50% 18%, rgba(16, 185, 129, 0.12), transparent 60%),
-        linear-gradient(180deg, var(--scrim) 0%, var(--scrim) 100%);
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 30;
+      background: linear-gradient(90deg, var(--xmas-red), var(--xmas-gold), var(--xmas-red), var(--xmas-pine), var(--xmas-red));
     }
 
-    /* === Topbar: Modern Sovereign Glass Header === */
+    /* === Topbar === */
     .topbar {
       position: sticky;
       top: 0;
@@ -123,12 +139,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 13px 28px;
+      padding: 14px 28px;
       background: var(--panel-bg-strong);
-      border-bottom: 1px solid var(--panel-border-accent);
-      backdrop-filter: blur(20px) saturate(140%);
-      -webkit-backdrop-filter: blur(20px) saturate(140%);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+      border-bottom: 1px solid var(--panel-border);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: 0 6px 24px rgba(120, 20, 32, 0.05);
     }
 
     .brand {
@@ -142,39 +158,40 @@
       position: relative;
       display: inline-flex;
       padding: 2px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--doom-emerald-bright), var(--doom-steel));
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--xmas-red), var(--xmas-gold));
+      box-shadow: 0 6px 16px rgba(200, 30, 50, 0.18);
+      transition: transform 0.2s ease;
     }
 
     .brand-logo:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 24px rgba(52, 211, 153, 0.45);
+      transform: translateY(-1px) scale(1.02);
     }
 
     .brand-logo img {
       display: block;
       width: 44px;
       height: 44px;
-      border-radius: 12px;
+      border-radius: 14px;
       object-fit: cover;
+      background: #fff;
     }
 
     .title {
-      font-family: "Cinzel", "Chakra Petch", sans-serif;
-      font-weight: 900;
-      font-size: 19px;
-      letter-spacing: 0.05em;
+      font-family: "Cormorant Garamond", "Chakra Petch", serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.02em;
       color: var(--heading);
+      line-height: 1.1;
     }
 
     .subtitle {
-      margin-top: 2px;
+      margin-top: 3px;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.05em;
-      color: var(--doom-emerald-bright);
+      letter-spacing: 0.04em;
+      color: var(--xmas-red);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -185,10 +202,10 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--doom-emerald-bright);
-      box-shadow: 0 0 8px var(--doom-emerald-bright);
+      background: var(--xmas-pine);
+      box-shadow: 0 0 0 3px rgba(27, 94, 58, 0.14);
       display: inline-block;
-      animation: statusPulse 2s ease-in-out infinite;
+      animation: statusPulse 2.2s ease-in-out infinite;
     }
 
     .company-mini {
@@ -200,7 +217,6 @@
 
     .company-name {
       font-weight: 700;
-      letter-spacing: 0.02em;
       color: var(--text-main);
     }
 
@@ -217,50 +233,32 @@
       flex-wrap: wrap;
     }
 
-    /* === Layout Container & Armored Glass Cards === */
+    /* === Main Container & Minimal Fancy Cards === */
     .container {
       position: relative;
       z-index: 2;
-      max-width: 1140px;
-      margin: 28px auto 0;
+      max-width: 1120px;
+      margin: 26px auto 0;
       padding: 0 20px;
     }
 
     .card {
       position: relative;
+      overflow: hidden;
       background: var(--panel-bg);
       border: 1px solid var(--panel-border);
-      border-radius: 20px;
+      border-radius: 26px;
       padding: 30px 32px;
       backdrop-filter: blur(18px) saturate(135%);
       -webkit-backdrop-filter: blur(18px) saturate(135%);
-      box-shadow:
-        0 24px 56px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    html.light .card {
-      box-shadow:
-        0 18px 42px rgba(6, 40, 30, 0.10),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    /* Subtle Sovereign Top Crest Line */
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 32px;
-      right: 32px;
-      height: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--doom-emerald-bright), var(--doom-silver), var(--doom-emerald-bright), transparent);
-      opacity: 0.7;
+      box-shadow: var(--shadow-card);
     }
 
     .card-header {
+      position: relative;
+      z-index: 2;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
@@ -269,43 +267,47 @@
     }
 
     .card-tag {
-      font-family: "Orbitron", monospace;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Orbitron", "Chakra Petch", sans-serif;
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--doom-emerald-bright);
-      padding: 5px 12px;
+      color: var(--xmas-red);
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.30);
+      background: var(--xmas-red-soft);
+      border: 1px solid rgba(200, 30, 50, 0.22);
     }
 
     .h1 {
       margin: 0 0 4px;
-      font-family: "Cinzel", "Chakra Petch", sans-serif;
-      font-size: clamp(22px, 2.8vw, 29px);
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: "Cormorant Garamond", "Chakra Petch", serif;
+      font-size: clamp(25px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
       color: var(--heading);
+      line-height: 1.15;
     }
 
     .muted {
       margin: 0;
       color: var(--text-soft);
       font-size: 14px;
-      letter-spacing: 0.02em;
     }
 
     .menuGrid {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
       margin-top: 22px;
     }
 
-    /* === New Button Style: Sculpted Armored Pill & Tile === */
+    /* === Minimal Fancy Festive Buttons === */
     .btn {
       position: relative;
       overflow: hidden;
@@ -319,48 +321,28 @@
       background: var(--tile-bg);
       color: var(--text-main);
       font-family: "Chakra Petch", sans-serif;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 13.5px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       text-decoration: none;
       cursor: pointer;
-      box-sizing: border-box;
-      box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.2s ease;
-    }
-
-    .btn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.14) 50%, transparent 75%);
-      transform: translateX(-120%);
-      transition: transform 0.55s ease;
-      pointer-events: none;
-    }
-
-    .btn:hover::after {
-      transform: translateX(120%);
+      box-shadow: var(--shadow-tile);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.2s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px);
       background: var(--tile-hover-bg);
-      border-color: var(--doom-emerald-bright);
-      box-shadow:
-        0 10px 24px rgba(16, 185, 129, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-color: var(--xmas-red);
+      box-shadow: var(--shadow-tile-hover);
     }
 
-    /* Module Cards inside Grid */
     .menuGrid .btn {
       justify-content: flex-start;
       gap: 14px;
       min-height: 78px;
       padding: 14px 18px;
-      border-radius: 16px;
+      border-radius: 18px;
       text-align: left;
     }
 
@@ -368,14 +350,13 @@
       flex-shrink: 0;
       width: 44px;
       height: 44px;
-      border-radius: 12px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
       background: var(--icon-bg);
-      border: 1px solid rgba(52, 211, 153, 0.30);
-      color: var(--doom-emerald-bright);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid rgba(200, 30, 50, 0.16);
+      color: var(--xmas-red);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
 
     .hud-icon svg {
@@ -383,17 +364,16 @@
       height: 21px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.9;
+      stroke-width: 1.85;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
     .menuGrid .btn:hover .hud-icon {
       transform: scale(1.06);
-      background: linear-gradient(145deg, var(--doom-emerald), var(--doom-emerald-deep));
-      border-color: var(--doom-emerald-bright);
+      background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-deep));
+      border-color: var(--xmas-red);
       color: #ffffff;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
     }
 
     .hud-meta {
@@ -407,10 +387,10 @@
       font-family: "Orbitron", monospace;
       font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--doom-emerald-bright);
+      letter-spacing: 0.13em;
+      color: var(--xmas-red);
+      opacity: 0.85;
       margin-bottom: 3px;
-      transition: color 0.2s ease;
     }
 
     .hud-label {
@@ -426,72 +406,51 @@
       flex-shrink: 0;
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      font-family: "Orbitron", monospace;
       font-size: 12px;
       color: var(--text-soft);
-      background: rgba(148, 163, 184, 0.08);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      background: rgba(200, 30, 50, 0.05);
+      transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
     .menuGrid .btn:hover .hud-arrow {
       transform: translate(2px, -2px);
       color: #ffffff;
-      background: rgba(16, 185, 129, 0.28);
-      border-color: var(--doom-emerald-bright);
+      background: var(--xmas-red);
     }
 
-    html.light .menuGrid .btn:hover .hud-arrow {
-      color: var(--doom-emerald-deep);
-    }
-
-    /* Primary Sovereign CTA Button */
-    .btn.primary,
-    html.light .btn.primary,
-    html.light .promo-cta-btn.primary {
-      background: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
+    /* Primary Crimson CTA Button */
+    .btn.primary {
+      background: linear-gradient(135deg, #d4263b 0%, #b5172a 100%);
       color: #ffffff;
-      border-color: rgba(110, 231, 183, 0.65);
-      box-shadow:
-        0 10px 28px rgba(16, 185, 129, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      border-color: #b5172a;
+      box-shadow: 0 10px 26px rgba(200, 30, 50, 0.28);
     }
 
-    .btn.primary:hover,
-    html.light .btn.primary:hover,
-    html.light .promo-cta-btn.primary:hover {
-      background: linear-gradient(135deg, #34d399 0%, #10b981 60%, #059669 100%);
+    .btn.primary:hover {
+      background: linear-gradient(135deg, #e13247 0%, #c81e32 100%);
       color: #ffffff;
-      border-color: #a7f3d0;
-      box-shadow:
-        0 14px 34px rgba(16, 185, 129, 0.50),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      border-color: #e13247;
+      box-shadow: 0 14px 32px rgba(200, 30, 50, 0.38);
     }
 
     .btn.ghost {
-      background: rgba(148, 163, 184, 0.10);
-      border-color: rgba(148, 163, 184, 0.26);
+      background: var(--tile-bg);
+      border-color: var(--panel-border);
     }
 
     .btn.danger {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
-
-    html.light .btn.danger {
-      color: #b91c1c;
-      background: rgba(220, 38, 38, 0.08);
+      background: var(--xmas-red-soft);
+      border-color: rgba(200, 30, 50, 0.32);
+      color: var(--xmas-red);
     }
 
     .btn.danger:hover {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      background: var(--xmas-red);
       color: #ffffff;
-      border-color: #fca5a5;
-      box-shadow: 0 8px 22px rgba(239, 68, 68, 0.40);
+      border-color: var(--xmas-red);
     }
 
     .btn.wide {
@@ -501,41 +460,111 @@
     .icon svg {
       width: 15px;
       height: 15px;
-      fill: currentColor;
+      stroke: currentColor;
+      fill: none;
       margin-right: 6px;
       vertical-align: middle;
     }
 
-    @keyframes statusPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+    /* === Minimal Fancy Christmas Decorations === */
+    .xmas-strip {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .subtitle::before,
-      .promo-badge-dot {
-        animation: none !important;
-      }
-      .btn,
-      .btn::after,
-      .hud-icon,
-      .hud-arrow {
-        transition: none !important;
-      }
+    .xmas-greeting-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--panel-bg-strong);
+      border: 1px solid var(--panel-border);
+      box-shadow: var(--shadow-tile);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .xmas-greeting-pill strong {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 17px;
+      color: var(--xmas-red);
+    }
+
+    .xmas-ornament-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ornament-chip {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--panel-bg-strong);
+      border: 1px solid var(--panel-border);
+      box-shadow: var(--shadow-tile);
+      transition: transform 0.25s ease;
+    }
+
+    .ornament-chip:hover {
+      transform: translateY(-3px) rotate(6deg);
+    }
+
+    .ornament-chip svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Corner Illustrations inside Cards */
+    .xmas-corner-art {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    .xmas-corner-art.top-right {
+      top: 14px;
+      right: 18px;
+      width: 64px;
+      height: 64px;
+      opacity: 0.16;
+    }
+
+    .xmas-corner-art.bottom-right {
+      bottom: -4px;
+      right: 16px;
+      width: 82px;
+      height: 82px;
+      opacity: 0.14;
     }
 
     /* === Featured Promo Banner: GP Pro e-bidding === */
     .promo-card {
       margin-bottom: 24px;
-      padding: 28px 32px;
+      padding: 30px 32px;
       background:
-        radial-gradient(circle at 92% 16%, rgba(16, 185, 129, 0.22), transparent 42%),
-        radial-gradient(circle at 8% 88%, rgba(203, 213, 225, 0.08), transparent 42%),
+        radial-gradient(circle at 95% 15%, rgba(200, 30, 50, 0.08), transparent 40%),
+        radial-gradient(circle at 5% 90%, rgba(212, 175, 55, 0.08), transparent 42%),
         var(--panel-bg-strong);
-      border: 1px solid var(--panel-border-accent);
+      border: 1px solid var(--panel-border-strong);
     }
 
     .promo-layout {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 24px;
@@ -554,33 +583,24 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-family: "Orbitron", "Chakra Petch", sans-serif;
       font-size: 10.5px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #03150e;
-      background: linear-gradient(135deg, #6ee7b7, #10b981);
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
-    }
-
-    html.light .promo-badge {
-      background: #06281e;
-      color: #6ee7b7;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--xmas-red), var(--xmas-red-deep));
+      box-shadow: 0 4px 14px rgba(200, 30, 50, 0.25);
     }
 
     .promo-badge-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #03150e;
-      animation: statusPulse 1.5s ease-in-out infinite;
-    }
-
-    html.light .promo-badge-dot {
-      background: #34d399;
+      background: #fde047;
+      animation: statusPulse 1.6s ease-in-out infinite;
     }
 
     .promo-tag {
@@ -589,25 +609,25 @@
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--doom-silver);
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid rgba(148, 163, 184, 0.26);
+      font-weight: 600;
+      color: var(--xmas-red);
+      background: var(--xmas-red-soft);
+      border: 1px solid rgba(200, 30, 50, 0.18);
     }
 
     .promo-title {
       margin: 0 0 8px;
-      font-family: "Cinzel", "Orbitron", "Chakra Petch", sans-serif;
-      font-size: clamp(23px, 2.8vw, 32px);
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      line-height: 1.2;
+      font-family: "Cormorant Garamond", "Chakra Petch", serif;
+      font-size: clamp(26px, 3.1vw, 36px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
       color: var(--heading);
     }
 
     .promo-title-accent {
-      color: var(--doom-emerald-bright);
+      color: var(--xmas-red);
+      font-style: italic;
     }
 
     .promo-lead {
@@ -619,7 +639,7 @@
     }
 
     .promo-lead strong {
-      color: var(--doom-emerald-bright);
+      color: var(--xmas-red);
     }
 
     .promo-features {
@@ -637,22 +657,17 @@
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text-main);
-      background: rgba(16, 185, 129, 0.10);
-      border: 1px solid rgba(16, 185, 129, 0.26);
-    }
-
-    html.light .promo-chip {
-      background: rgba(255, 255, 255, 0.85);
-      border-color: rgba(5, 150, 105, 0.28);
+      background: var(--tile-bg);
+      border: 1px solid var(--panel-border);
     }
 
     .promo-chip svg {
       width: 14px;
       height: 14px;
       flex-shrink: 0;
-      stroke: var(--doom-emerald-bright);
+      stroke: var(--xmas-red);
       fill: none;
-      stroke-width: 2.3;
+      stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -662,17 +677,16 @@
       flex-direction: column;
       align-items: stretch;
       gap: 8px;
-      min-width: 254px;
+      min-width: 256px;
     }
 
     .promo-cta-btn {
       min-height: 56px;
       padding: 14px 24px;
-      border-radius: 14px;
+      border-radius: 16px;
       gap: 10px;
       font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
+      font-weight: 700;
     }
 
     .promo-cta-btn svg {
@@ -688,7 +702,27 @@
       text-align: center;
       font-size: 11.5px;
       color: var(--text-soft);
-      letter-spacing: 0.02em;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #snowCanvas {
+        display: none;
+      }
+      .subtitle::before,
+      .promo-badge-dot {
+        animation: none !important;
+      }
+      .btn,
+      .hud-icon,
+      .hud-arrow,
+      .ornament-chip {
+        transition: none !important;
+      }
     }
 
     @media (max-width: 900px) {
@@ -723,11 +757,7 @@
 
       .card {
         padding: 24px 18px;
-        border-radius: 16px;
-      }
-
-      .h1 {
-        font-size: 21px;
+        border-radius: 20px;
       }
 
       .actions {
@@ -739,189 +769,12 @@
       }
     }
   </style>
-
-  <!-- Pet Collection Game: Doomsday synced translucent section style -->
-  <style id="pet-game-style">
-    #petGameApp{
-      --bg:transparent;
-      --bg2:transparent;
-      --panel:rgba(7, 14, 11, 0.78);
-      --panel2:rgba(12, 24, 19, 0.74);
-      --text:#f1f5f9;
-      --muted:#9fb3ac;
-      --line:rgba(16, 185, 129, 0.34);
-      --gold:#eab308;
-      --pink:#ef4444;
-      --cyan:#34d399;
-      --green:#10b981;
-      --danger:#ef4444;
-      --shadow: 0 18px 50px rgba(0,0,0,.42);
-      --radius:16px;
-    }
-    #petGameApp.pet-light{
-      --bg:transparent;
-      --bg2:transparent;
-      --panel:rgba(255, 255, 255, 0.86);
-      --panel2:rgba(238, 246, 242, 0.84);
-      --text:#0f172a;
-      --muted:#475569;
-      --line:rgba(5, 150, 105, 0.34);
-      --shadow: 0 18px 50px rgba(6, 40, 30, .12);
-    }
-    #petGameApp *{box-sizing:border-box}
-    #petGameApp [hidden]{display:none !important}
-    #petGameApp{
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      min-height: 100px;
-      margin: 28px 0 0;
-      padding: 18px 0 28px;
-      font-family: "Chakra Petch", system-ui, sans-serif;
-      color: var(--text);
-      background: transparent;
-    }
-    #petGameApp .screen{
-      position: relative;
-      z-index: 1;
-      width:min(1140px, calc(100% - 40px));
-      margin:0 auto;
-      padding:18px 0 28px;
-    }
-    #petGameApp .pixel{font-family:"Press Start 2P",monospace; letter-spacing:.02em}
-    #petGameApp .game-sticky-head{
-      position:sticky;
-      top:12px;
-      z-index:30;
-      margin-bottom:14px;
-      padding:0 0 10px;
-      border-radius:16px;
-      background:var(--panel);
-      backdrop-filter:blur(14px);
-      -webkit-backdrop-filter:blur(14px);
-    }
-    #petGameApp .topbar{
-      display:grid;
-      grid-template-columns:1fr auto;
-      gap:14px;
-      align-items:center;
-      padding:14px;
-      border:1px solid var(--line);
-      background:var(--panel);
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      position:relative;
-      top:auto;
-      z-index:1;
-      backdrop-filter:blur(14px);
-    }
-    #petGameApp .brand{display:flex;gap:14px;align-items:center;min-width:0}
-    #petGameApp .logo{
-      width:60px;height:60px;border-radius:12px;
-      display:grid;place-items:center;
-      border:2px solid var(--cyan);
-      background:linear-gradient(135deg,#06281e,#10b981);
-      box-shadow:0 0 16px rgba(16,185,129,.35);
-      font-size:30px;
-    }
-    #petGameApp h1{font-size:clamp(20px,3vw,34px);line-height:1.1;margin:0 0 3px;font-weight:700;font-family:"Cinzel","Chakra Petch",sans-serif}
-    #petGameApp .subtitle{color:var(--muted);font-weight:600;font-size:14px}
-    #petGameApp .subtitle::before{display:none}
-    #petGameApp .stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-    #petGameApp .chip{
-      border:1px solid var(--line);
-      background:rgba(16,185,129,.10);
-      color:var(--text);
-      border-radius:999px;
-      padding:8px 13px;
-      font-weight:700;
-      display:flex;gap:7px;align-items:center;
-      white-space:nowrap;
-    }
-    #petGameApp .nav{
-      display:flex;gap:10px;overflow:auto;padding:14px 2px 8px;margin:10px 0 0;
-      scrollbar-width:none;
-    }
-    #petGameApp .nav::-webkit-scrollbar{display:none}
-    #petGameApp button, #petGameApp .btn, #petGameApp select, #petGameApp input{font:inherit}
-    #petGameApp .tab, #petGameApp .btn{
-      cursor:pointer;
-      color:var(--text);
-      font-weight:700;
-      border-radius:12px;
-      padding:10px 15px;
-      background:var(--panel2);
-      border:1px solid var(--line);
-      box-shadow:none;
-      transition:.18s transform,.18s filter,.18s background;
-      white-space:nowrap;
-    }
-    #petGameApp .tab:hover, #petGameApp .btn:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 0 14px rgba(16,185,129,.25)}
-    #petGameApp .tab.active{background:linear-gradient(135deg,#10b981,#047857);border-color:var(--cyan);color:#fff}
-    #petGameApp .btn.primary{background:var(--gold);color:#040807;border-color:var(--gold)}
-    #petGameApp .btn.blue{background:var(--cyan);color:#040807;border-color:var(--cyan)}
-    #petGameApp .btn.green{background:var(--green);color:#fff;border-color:var(--green)}
-    #petGameApp .btn.red{background:var(--pink);color:#fff;border-color:var(--pink)}
-    #petGameApp .btn.ghost{background:transparent;border-color:var(--line)}
-    #petGameApp .btn:disabled{opacity:.48;cursor:not-allowed;transform:none;filter:grayscale(.2)}
-    #petGameApp .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-    #petGameApp .panel{
-      grid-column:span 12;
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      background:linear-gradient(180deg,var(--panel),var(--panel2));
-      box-shadow:var(--shadow);
-      padding:18px;
-      position:relative;
-      overflow:hidden;
-    }
-    #petGameApp .panel > *{position:relative}
-    #petGameApp .col-4{grid-column:span 4}#petGameApp .col-5{grid-column:span 5}#petGameApp .col-7{grid-column:span 7}#petGameApp .col-8{grid-column:span 8}#petGameApp .col-6{grid-column:span 6}
-    #petGameApp .title-row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
-    #petGameApp h2{margin:0;font-size:22px;font-weight:700}
-    #petGameApp h3{margin:0 0 10px;font-size:17px;font-weight:700}
-    #petGameApp .muted{color:var(--muted)}
-    #petGameApp .tiny{font-size:12px;color:var(--muted);font-weight:600}
-    #petGameApp .hero{min-height:310px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
-    #petGameApp .hero-copy h2{font-size:clamp(28px,5vw,52px);line-height:1.05;margin-bottom:12px}
-    #petGameApp .hero-copy p{font-size:17px;color:var(--muted);font-weight:600;max-width:660px}
-    #petGameApp .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-    #petGameApp .pet-stage{
-      min-height:260px;border-radius:16px;border:1px solid var(--line);
-      background:radial-gradient(circle at 50% 35%,rgba(16,185,129,.18),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.22));
-      display:grid;place-items:center;overflow:hidden;position:relative;
-    }
-    #petGameApp .pet-stage:after{content:"";position:absolute;bottom:32px;width:72%;height:18px;border-radius:50%;background:rgba(16,185,129,.18);filter:blur(3px)}
-    #petGameApp .creature{width:126px;height:126px;position:relative;image-rendering:pixelated;animation:petBob 2.2s ease-in-out infinite;z-index:1;filter:drop-shadow(0 12px 0 rgba(0,0,0,.28))}
-    @keyframes petBob{0%,100%{transform:translateY(0) scale(var(--stageScale,1))}50%{transform:translateY(-9px) scale(var(--stageScale,1))}}
-    #petGameApp .egg-shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    #petGameApp .egg-card, #petGameApp .inc-card, #petGameApp .pet-card, #petGameApp .collection-card, #petGameApp .quest-card, #petGameApp .work-card{
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.04);
-      border-radius:12px;
-      padding:14px;
-    }
-    #petGameApp .progress{height:12px;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden;border:1px solid var(--line)}
-    #petGameApp .bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));width:0%;transition:width .25s}
-    #petGameApp .inc-grid, #petGameApp .pet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    #petGameApp .collection-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-height:660px;overflow:auto;padding-right:4px}
-    #petGameApp .work-actions,#petGameApp .level-quest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
-    @media (max-width:960px){
-      #petGameApp .col-4, #petGameApp .col-5, #petGameApp .col-7, #petGameApp .col-8, #petGameApp .col-6{grid-column:span 12}
-      #petGameApp .hero{grid-template-columns:1fr}
-      #petGameApp .egg-shop,#petGameApp .inc-grid,#petGameApp .pet-grid,#petGameApp .work-actions,#petGameApp .level-quest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      #petGameApp .collection-grid{grid-template-columns:repeat(4,1fr)}
-      #petGameApp .topbar{grid-template-columns:1fr}
-      #petGameApp .stats{justify-content:flex-start}
-    }
-    @media (max-width:560px){
-      #petGameApp .egg-shop,#petGameApp .inc-grid,#petGameApp .pet-grid,#petGameApp .work-actions,#petGameApp .level-quest-grid{grid-template-columns:1fr}
-      #petGameApp .collection-grid{grid-template-columns:repeat(2,1fr)}
-    }
-  </style>
 </head>
 
 <body>
+  <div class="festive-ribbon" aria-hidden="true"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
   <header class="topbar">
     <div class="brand">
       <a href="team-members.html" class="brand-logo">
@@ -943,11 +796,9 @@
     <div class="actions">
       <button class="btn ghost" id="themeToggle" type="button">
         <span class="icon" id="themeIcon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.6A8.5 8.5 0 0 1 11.4 3a7 7 0 1 0 9.6 9.6Z"></path>
-          </svg>
+          <i data-lucide="snowflake" aria-hidden="true"></i>
         </span>
-        <span id="themeLabel">Lab Light</span>
+        <span id="themeLabel">Silent Night</span>
       </button>
 
       <a class="btn ghost" href="profile.html">Profile</a>
@@ -955,9 +806,86 @@
     </div>
   </header>
 
+  <!-- Minimal Fancy Christmas Ornament Strip (Santa, Tree, Snowman, Bell, Reindeer) -->
+  <div class="xmas-strip" aria-label="Christmas Festive Bar">
+    <div class="xmas-greeting-pill">
+      <!-- Mini Bell Icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke="#c81e32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="#c59b38" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span><strong>Merry Christmas</strong> &amp; Happy Bidding Season</span>
+    </div>
+
+    <div class="xmas-ornament-bar" aria-hidden="true">
+      <!-- 1. Santa Claus -->
+      <div class="ornament-chip" title="Santa Claus">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M7 14c0-5 4-9 9-9s9 4 9 9H7Z" fill="#c81e32"/>
+          <circle cx="25" cy="8" r="2.3" fill="#ffffff" stroke="#c81e32" stroke-width="1.2"/>
+          <rect x="6" y="13" width="20" height="3.5" rx="1.75" fill="#ffffff" stroke="#c81e32" stroke-width="1.2"/>
+          <circle cx="16" cy="19.5" r="5" fill="#fde2d8"/>
+          <path d="M9.5 20c0 4.5 2.9 7.5 6.5 7.5s6.5-3 6.5-7.5c-2.2 1.2-4.3 1.5-6.5 1.5S11.7 21.2 9.5 20Z" fill="#ffffff" stroke="#c81e32" stroke-width="1.2"/>
+          <circle cx="16" cy="19.5" r="1.3" fill="#c81e32"/>
+        </svg>
+      </div>
+
+      <!-- 2. Christmas Tree -->
+      <div class="ornament-chip" title="Christmas Tree">
+        <svg viewBox="0 0 32 32" fill="none">
+          <polygon points="16,3 17.6,6.5 21.2,7 18.5,9.5 19.2,13 16,11.2 12.8,13 13.5,9.5 10.8,7 14.4,6.5" fill="#c59b38"/>
+          <path d="M16 7l-6 7h3l-4.5 6h3.5L7 26h18l-5-6h3.5L19 14h3l-6-7Z" fill="#1b5e3a"/>
+          <rect x="14.2" y="26" width="3.6" height="3.5" rx="1" fill="#8b5a2b"/>
+          <circle cx="14.5" cy="17" r="1.3" fill="#c81e32"/>
+          <circle cx="18.5" cy="22" r="1.3" fill="#c59b38"/>
+        </svg>
+      </div>
+
+      <!-- 3. Snowman -->
+      <div class="ornament-chip" title="Snowman">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="22" r="6.5" fill="#ffffff" stroke="#c81e32" stroke-width="1.3"/>
+          <circle cx="16" cy="12" r="4.5" fill="#ffffff" stroke="#c81e32" stroke-width="1.3"/>
+          <rect x="12" y="15.2" width="8" height="2.4" rx="1.2" fill="#c81e32"/>
+          <path d="M16 12.2l3.5.8-3.5.8v-1.6Z" fill="#ea580c"/>
+          <circle cx="14.5" cy="11" r="0.9" fill="#1f191a"/>
+          <circle cx="17.5" cy="11" r="0.9" fill="#1f191a"/>
+          <rect x="12.5" y="4.5" width="7" height="3.5" rx="1" fill="#1f191a"/>
+          <line x1="10.5" y1="8" x2="21.5" y2="8" stroke="#1f191a" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 4. Jingle Bell -->
+      <div class="ornament-chip" title="Jingle Bells">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 6c-4 0-7 3.2-7 7.5 0 4.5-2.2 6.5-2.2 6.5h18.4s-2.2-2-2.2-6.5C23 9.2 20 6 16 6Z" fill="#e4c167" stroke="#b48a28" stroke-width="1.3"/>
+          <circle cx="16" cy="23.5" r="2.2" fill="#c81e32"/>
+          <path d="M12 6.5c1.5-1.5 6.5-1.5 8 0" stroke="#c81e32" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- 5. Reindeer -->
+      <div class="ornament-chip" title="Reindeer">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M11 11L8 5M9.5 8L6.5 8M21 11l3-6M22.5 8h3" stroke="#8b5a2b" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="16" cy="18.5" rx="6.5" ry="7.5" fill="#b47b48"/>
+          <circle cx="13.5" cy="16.5" r="1" fill="#1f191a"/>
+          <circle cx="18.5" cy="16.5" r="1" fill="#1f191a"/>
+          <circle cx="16" cy="20.5" r="2.2" fill="#c81e32"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
   <main class="container">
     <!-- Featured Promo Banner: GP Pro e-bidding -->
     <section class="card promo-card" aria-label="แนะนำเว็บใหม่ GP Pro e-bidding">
+      <!-- Subtle Minimalist Snowflake & Bell Watermark -->
+      <svg class="xmas-corner-art top-right" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 6v52M6 32h52M13.6 13.6l36.8 36.8M50.4 13.6L13.6 50.4" stroke="#c81e32" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="7" stroke="#c59b38" stroke-width="2"/>
+      </svg>
+
       <div class="promo-layout">
         <div class="promo-content">
           <div class="promo-badges">
@@ -1005,9 +933,7 @@
             target="_blank"
             rel="noopener"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
-            </svg>
+            <i data-lucide="sparkles" aria-hidden="true"></i>
             <span>เปิดใช้งาน GP Pro Dashboard ↗</span>
           </a>
           <div class="promo-url-note">gp-pro-app-online.vercel.app/dashboard • เปิดในแท็บใหม่</div>
@@ -1016,19 +942,27 @@
     </section>
 
     <section class="card">
+      <!-- Subtle Christmas Tree Watermark -->
+      <svg class="xmas-corner-art bottom-right" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M40 8L24 28h9L19 46h10L15 66h50L51 46h10L47 28h9L40 8Z" stroke="#1b5e3a" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="40" cy="8" r="3" fill="#c59b38"/>
+        <circle cx="35" cy="39" r="2.5" fill="#c81e32"/>
+        <circle cx="46" cy="54" r="2.5" fill="#c81e32"/>
+      </svg>
+
       <div class="card-header">
         <div>
           <h1 class="h1">TJC Marketing Assistant</h1>
           <p class="muted">เลือกโมดูลระบบที่ต้องการเชื่อมต่อ</p>
         </div>
-        <span class="card-tag">DOOMSDAY // TJC-NET</span>
+        <span class="card-tag">WINTER // TJC-NET</span>
       </div>
 
       <div class="menuGrid">
         <!-- 01: TJC ONE -->
         <a class="btn wide" href="https://tjcgroup.tjc.co.th/login.php" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><circle cx="12" cy="12" r="3"/></svg>
+            <i data-lucide="star"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">CORE // 01</span>
@@ -1040,7 +974,7 @@
         <!-- 02: TOR MASTER -->
         <a class="btn wide" href="https://tor-datasheet-center.vercel.app" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6v20h12V8l-4-6z"/><polyline points="14 2 14 8 18 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+            <i data-lucide="scroll-text"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">SPEC // 02</span>
@@ -1052,7 +986,7 @@
         <!-- 03: TJC WORKS -->
         <a class="btn wide" href="https://nods.tjc.co.th/" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14"/><polyline points="8 9 11 11 8 13"/><line x1="13" y1="13" x2="16" y2="13"/><line x1="7" y1="21" x2="17" y2="21"/></svg>
+            <i data-lucide="tree-pine"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">OPS // 03</span>
@@ -1064,7 +998,7 @@
         <!-- 04: BRAND PRICELIST -->
         <a class="btn wide" href="https://drive.google.com/drive/folders/1epvdX538AReQgI7m6Kn9xgMKRRtPs1TT?usp=sharing" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M20.5 13.5 12 22 2 12V2h10l8.5 8.5v3z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+            <i data-lucide="gift"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">DATA // 04</span>
@@ -1076,7 +1010,7 @@
         <!-- 05: PRODUCT LIST -->
         <a class="btn wide" href="https://docs.google.com/spreadsheets/d/1BG54qQxbXijtczQGuoBBHJh2kr1FYKjM/edit?usp=sharing&ouid=115725735041323744472&rtpof=true&sd=true" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 22 7 12 12 2 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+            <i data-lucide="package"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">INV // 05</span>
@@ -1088,7 +1022,7 @@
         <!-- 06: Calendar -->
         <a class="btn wide" href="https://calendar.google.com/calendar/u/0?cid=YzZlNDFmMzVlY2IwMTQxNDJkMmJkYzlkY2RmYzU3NjI3N2U0YTYyNzlkOTE1YWMxMDZiYTU4YWY0ZTc0M2E5MUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><rect x="7" y="13" width="3" height="3"/></svg>
+            <i data-lucide="bell"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">SYNC // 06</span>
@@ -1100,7 +1034,7 @@
         <!-- 07: PASSWORD -->
         <a class="btn wide" href="https://docs.google.com/spreadsheets/d/148rtrn4iUgaMJoIQoZpQqRrkHAi_VaSbbGM710i9y_A/edit?usp=sharing" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><line x1="12" y1="15" x2="12" y2="17"/></svg>
+            <i data-lucide="key-round"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">AUTH // 07</span>
@@ -1114,6 +1048,12 @@
 
   <main class="container">
     <section class="card">
+      <!-- Subtle Reindeer Antler / Bell Accent -->
+      <svg class="xmas-corner-art bottom-right" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M40 16c-9 0-16 7-16 17 0 10-5 15-5 15h42s-5-5-5-15c0-10-7-17-16-17Z" stroke="#c59b38" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="40" cy="56" r="5" stroke="#c81e32" stroke-width="2.2"/>
+      </svg>
+
       <div class="card-header">
         <div>
           <h1 class="h1">TOOLS MARKETING</h1>
@@ -1126,12 +1066,7 @@
         <!-- 01: iHatePDF -->
         <a class="btn wide" href="https://thegoodofficeboy.github.io/iHatePDF/" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%; stroke:none;">
-              <rect x="0" y="0" width="64" height="64" rx="17" fill="#E5352F" stroke="none"/>
-              <path d="M19 12 H36 L50 26 V52 H19 Z" fill="none" stroke="#FFFFFF" stroke-width="3.3" stroke-linejoin="round"/>
-              <path d="M36 12 V26 H50" fill="none" stroke="#FFFFFF" stroke-width="3.3" stroke-linejoin="round"/>
-              <path d="M25 32 L42 45 M42 32 L25 45" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-            </svg>
+            <i data-lucide="file-text"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">TOOLS // 01</span>
@@ -1143,7 +1078,7 @@
         <!-- 02: คำนวณวัสดุก่อสร้าง -->
         <a class="btn wide" href="https://docs.google.com/spreadsheets/d/1mwzFOQW024QLZ5OhkzpxvVD-jTwixQhs/edit?usp=sharing&ouid=115725735041323744472&rtpof=true&sd=true" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20"/><rect x="7" y="5" width="10" height="4"/><line x1="8" y1="13" x2="10" y2="13"/><line x1="14" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="16" y2="17"/></svg>
+            <i data-lucide="calculator"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">CALC // 02</span>
@@ -1155,7 +1090,7 @@
         <!-- 03: Quick-QT -->
         <a class="btn wide" href="https://thegoodofficeboy.github.io/template-quotation/" target="_blank" rel="noopener">
           <span class="hud-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <i data-lucide="wand-sparkles"></i>
           </span>
           <span class="hud-meta">
             <span class="hud-code">FAST // 03</span>
@@ -1174,8 +1109,8 @@
     const whoami = document.getElementById("whoami");
 
     function updateThemeLabel() {
-      const isLight = document.documentElement.classList.contains("light");
-      themeLabel.textContent = isLight ? "Doomsday Dark" : "Lab Light";
+      const isNight = document.documentElement.classList.contains("christmas-night");
+      themeLabel.textContent = isNight ? "Snow White" : "Silent Night";
     }
 
     updateThemeLabel();
@@ -1190,10 +1125,10 @@
     }
 
     themeToggle.addEventListener("click", function () {
-      document.documentElement.classList.toggle("light");
+      document.documentElement.classList.toggle("christmas-night");
 
-      const isLight = document.documentElement.classList.contains("light");
-      localStorage.setItem("theme", isLight ? "light" : "dark");
+      const isNight = document.documentElement.classList.contains("christmas-night");
+      localStorage.setItem("theme", isNight ? "dark" : "light");
 
       updateThemeLabel();
     });
@@ -1228,6 +1163,72 @@
           petGameApp.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
+    }
+
+    // Subtle Minimal Fancy Falling Snow
+    (function initSnow() {
+      const canvas = document.getElementById("snowCanvas");
+      if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", function () {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 48 }, function () {
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.4 + Math.random() * 2.6,
+          vy: 0.45 + Math.random() * 0.75,
+          vx: (Math.random() - 0.5) * 0.35,
+          alpha: 0.35 + Math.random() * 0.45
+        };
+      });
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        const isNight = document.documentElement.classList.contains("christmas-night");
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+
+          if (f.y > h + 8) {
+            f.y = -8;
+            f.x = Math.random() * w;
+          }
+          if (f.x > w + 8) f.x = -8;
+          if (f.x < -8) f.x = w + 8;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isNight
+            ? `rgba(255, 255, 255, ${f.alpha})`
+            : `rgba(200, 30, 50, ${f.alpha * 0.26})`;
+          ctx.fill();
+
+          if (!isNight) {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r * 0.65, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+  <!-- Free MIT-licensed Lucide Icons (https://lucide.dev) -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
     }
   </script>
 </body>
